@@ -1,29 +1,86 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>"KONDISI SISTEM ULPL MAUMERE"</title> 
+
+  <title>KONDISI SISTEM ULPL MAUMERE</title>
 
   <style>
-    body {
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-      overflow: hidden; /* Biar ga ada scrollbar */
-      background-color: #0d1117; /* Warna background gelap biar pas loading ga silau */
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d1117;
     }
+
     iframe {
       border: none;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Tampilan fullscreen */
+    body:fullscreen {
       width: 100vw;
       height: 100vh;
-      display: block;
+      background: #0d1117;
+    }
+
+    body:fullscreen iframe {
+      width: 100vw;
+      height: 100vh;
     }
   </style>
 </head>
+
 <body>
 
-  <iframe src="https://script.google.com/macros/s/AKfycbyLsSd8qjePGonbpJm6CZ5waQqvtTN_bfIptCX1tdmcTYsUrh3P0yXnAjFH-C_ck5iFhQ/exec"></iframe>
+  <iframe
+    id="dashboard"
+    src="https://script.google.com/macros/s/AKfycbxRcnebiFHgsKKhSDbAxuQQMRY1AZJG61dN_ZkUmj6-mxIRVMpJADTD3rNqWiWP10Hg_Q/exec"
+    allow="fullscreen"
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    // Mendeteksi perintah fullscreen dari dashboard
+    window.addEventListener("message", function(event) {
+
+      if (event.data === "PRESENTATION_MODE") {
+        masukFullscreen();
+      }
+
+      if (event.data === "EXIT_PRESENTATION") {
+        keluarFullscreen();
+      }
+
+    });
+
+    // Masuk mode fullscreen
+    function masukFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.log("Fullscreen gagal:", err);
+        });
+      }
+    }
+
+    // Keluar mode fullscreen
+    function keluarFullscreen() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      }
+    }
+  </script>
 
 </body>
 </html>
